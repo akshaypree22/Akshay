@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshay P — Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{
+ --bg:#050914;--surface:#0b1220;--surface2:#0f192b;--text:#f4f7fb;--muted:#94a3b8;
+ --cyan:#67e8f9;--blue:#60a5fa;--purple:#a78bfa;--border:rgba(148,163,184,.16);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 10%,rgba(96,165,250,.12),transparent 28%),radial-gradient(circle at 10% 40%,rgba(167,139,250,.08),transparent 25%),var(--bg);color:var(--text);font-family:Inter,sans-serif;line-height:1.65}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.container{width:min(1160px,92%);margin:auto}.nav{position:sticky;top:0;z-index:20;background:rgba(5,9,20,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-inner{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 1.25rem "Space Grotesk";letter-spacing:-.04em}.brand i{font-style:normal;color:var(--cyan)}.links{display:flex;gap:25px}.links a{font-size:.85rem;color:var(--muted);transition:.2s}.links a:hover{color:var(--cyan)}
+.hero{min-height:calc(100vh - 74px);display:grid;place-items:center;padding:80px 0 90px}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:65px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(103,232,249,.25);background:rgba(103,232,249,.06);color:var(--cyan);padding:7px 13px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.03em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+h1{font:700 clamp(3.5rem,7vw,6.5rem)/.92 "Space Grotesk";letter-spacing:-.07em;margin:25px 0 22px}.grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--purple));-webkit-background-clip:text;color:transparent}
+.hero-copy{max-width:690px;color:var(--muted);font-size:1.08rem}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{padding:12px 18px;border-radius:10px;border:1px solid var(--border);font-weight:700;font-size:.9rem;background:var(--surface2)}.btn.primary{background:linear-gradient(100deg,#2563eb,#7c3aed);border:0}.btn:hover{transform:translateY(-2px)}
+.profile-card{position:relative;background:linear-gradient(145deg,rgba(15,25,43,.95),rgba(8,14,27,.92));border:1px solid var(--border);border-radius:28px;padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.35);overflow:hidden}.profile-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(103,232,249,.12);filter:blur(45px);right:-50px;top:-60px}.avatar{height:180px;width:180px;margin:auto;border-radius:50%;display:grid;place-items:center;font:700 4rem "Space Grotesk";background:linear-gradient(145deg,#172a46,#101827);border:1px solid rgba(103,232,249,.28);color:var(--cyan);position:relative;z-index:1}.profile-name{text-align:center;font:700 1.35rem "Space Grotesk";margin-top:20px}.profile-role{text-align:center;color:var(--muted);font-size:.85rem}.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.mini{padding:13px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:12px;text-align:center}.mini b{display:block;color:var(--cyan);font-size:1.1rem}.mini span{font-size:.7rem;color:var(--muted)}
+section{padding:95px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}.kicker{color:var(--cyan);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em}.title{font:700 2.2rem "Space Grotesk";margin:7px 0 0;letter-spacing:-.04em}.section-desc{color:var(--muted);max-width:580px;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{background:linear-gradient(145deg,rgba(15,25,43,.82),rgba(9,15,27,.82));border:1px solid var(--border);border-radius:18px;padding:27px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:rgba(103,232,249,.3);box-shadow:0 20px 50px rgba(0,0,0,.2)}.card h3{font:600 1.2rem "Space Grotesk";margin:7px 0 10px}.card p,.card li{color:var(--muted);font-size:.92rem}.card ul{padding-left:18px;margin-bottom:0}
+.number{color:#334155;font:700 2.2rem "Space Grotesk";float:right}.tag{display:inline-block;color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.year{color:#64748b;font-size:.78rem;float:right}
+.timeline{position:relative;margin-left:10px;padding-left:30px;border-left:1px solid #26354a}.timeline-card{position:relative;margin-bottom:20px}.timeline-card:before{content:"";position:absolute;left:-36px;top:28px;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px rgba(103,232,249,.5)}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.skill-card{padding:22px;border:1px solid var(--border);border-radius:16px;background:rgba(11,18,32,.8)}.skill-card h3{font-size:.9rem;margin:0 0 15px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:.72rem;color:#cbd5e1;border:1px solid var(--border);padding:6px 9px;border-radius:7px;background:rgba(255,255,255,.025)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.bigstat{padding:25px;border:1px solid var(--border);border-radius:16px;background:rgba(11,18,32,.8)}.bigstat b{font:700 2rem "Space Grotesk";color:var(--cyan);display:block}.bigstat span{font-size:.78rem;color:var(--muted)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}.contact .card a{color:var(--cyan)}
+footer{border-top:1px solid var(--border);padding:30px 0;color:#64748b;font-size:.8rem}.footer-inner{display:flex;justify-content:space-between}
+@media(max-width:850px){.hero-grid,.grid2,.contact{grid-template-columns:1fr}.hero{padding-top:55px}.profile-card{max-width:430px;margin:auto}.skills{grid-template-columns:1fr 1fr}.stats-row{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(max-width:500px){h1{font-size:3.4rem}.skills,.stats-row{grid-template-columns:1fr}.section-head{display:block}.section-desc{margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="container nav-inner">
+<div class="brand">AKSHAY<span>.</span></div>
+<div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a></div>
+</div></div>
+
+<header class="hero">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow"><span class="dot"></span> COMPUTER SCIENCE ENGINEERING · 2023–2027</div>
+<h1>Build.<br><span class="grad">Learn.</span><br>Innovate.</h1>
+<p class="hero-copy">I'm <strong>Akshay P.</strong>, a Computer Science Engineering student focused on AI/ML, data engineering, web development and problem solving. I enjoy turning ideas into practical technology.</p>
+<div class="actions"><a class="btn primary" href="#projects">View Projects ↓</a><a class="btn" href="mailto:akshay.p2023cse@sece.ac.in">Contact Me</a></div>
+</div>
+<div class="profile-card">
+<div class="avatar">AP</div><div class="profile-name">Akshay P.</div><div class="profile-role">B.E. Computer Science Engineering</div>
+<div class="mini-stats"><div class="mini"><b>1350</b><span>LEETCODE RATING</span></div><div class="mini"><b>200+</b><span>PROBLEMS</span></div><div class="mini"><b>2★</b><span>HACKERRANK C</span></div><div class="mini"><b>SIH</b><span>FINAL ROUND</span></div></div>
+</div>
+</div></header>
+
+<section id="about"><div class="container">
+<div class="section-head"><div><div class="kicker">01 · Profile</div><h2 class="title">About Me</h2></div><p class="section-desc">A focused engineering student with experience spanning software, data and AI.</p></div>
+<div class="card"><p>Currently pursuing <strong>B.E. Computer Science Engineering</strong> at Sri Eshwar College of Engineering with a CGPA of 7.0. My resume highlights hands-on work in MERN development and data engineering, along with projects in AI project recommendation, customer segmentation and machine learning.</p></div>
+</div></section>
+
+<section id="experience"><div class="container">
+<div class="section-head"><div><div class="kicker">02 · Experience</div><h2 class="title">Internships</h2></div></div>
+<div class="timeline">
+<div class="timeline-card card"><span class="tag">RAMPEX TECHNOLOGIES</span><span class="year">JAN 2025</span><h3>MERN Intern</h3><ul><li>Built dynamic web applications with the MERN stack, focusing on responsive design and real-time data.</li><li>Integrated AI-driven features.</li><li>Developed a data warehouse solution to improve storage and retrieval.</li></ul></div>
+<div class="timeline-card card"><span class="tag">INEUDATA CONSULTANCY & SERVICES</span><span class="year">JULY 2025</span><h3>Data Engineering Intern</h3><ul><li>Completed a 15-day Data Engineering Internship with hands-on exposure to Python, SQL, NoSQL and modern data technologies.</li><li>Worked with PySpark, Hadoop, Apache Kafka, Spark Streaming, NiFi and Airflow.</li><li>Worked on analytics contexts including customer churn, supply chain and airline data.</li></ul></div>
+</div></div></section>
+
+<section id="projects"><div class="container">
+<div class="section-head"><div><div class="kicker">03 · Selected Work</div><h2 class="title">Projects</h2></div><p class="section-desc">A clean snapshot of the projects featured in my resume.</p></div>
+<div class="grid2">
+<div class="card"><span class="number">01</span><span class="tag">AI · 2025</span><h3>AI Project Generator</h3><p>Developed an intelligent web tool that recommends AI/ML/software project ideas based on user skills and interests using a personalized recommendation engine.</p><p>Integrated starter guidance and a community forum for collaboration, idea sharing and support.</p></div>
+<div class="card"><span class="number">02</span><span class="tag">DATA · 2024</span><h3>Customer Segmentation Analysis</h3><p>Conducted data-driven customer segmentation using purchasing behavior, demographics and engagement patterns to support targeted marketing strategies and optimized resource allocation.</p></div>
+<div class="card"><span class="number">03</span><span class="tag">ML · 2024</span><h3>Virtual Coffee Machine</h3><p>A machine-learning-based project listed in the resume. The resume does not provide further technical implementation details.</p></div>
+</div></div></section>
+
+<section id="skills"><div class="container">
+<div class="section-head"><div><div class="kicker">04 · Toolbox</div><h2 class="title">Technical Skills</h2></div></div>
+<div class="skills">
+<div class="skill-card"><h3>LANGUAGES</h3><div class="chips"><span class="chip">Python</span><span class="chip">C · Basics</span><span class="chip">C++ · Basics</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+<div class="skill-card"><h3>LIBRARIES / ML</h3><div class="chips"><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Scikit-learn</span><span class="chip">TensorFlow · Basics</span><span class="chip">OpenCV · Basics</span></div></div>
+<div class="skill-card"><h3>CORE</h3><div class="chips"><span class="chip">DSA</span><span class="chip">OOP</span><span class="chip">DBMS</span></div></div>
+<div class="skill-card"><h3>TOOLS</h3><div class="chips"><span class="chip">VS Code</span><span class="chip">GitHub</span><span class="chip">Canva</span><span class="chip">Jupyter</span><span class="chip">Google Colab</span></div></div>
+</div></div></section>
+
+<section><div class="container">
+<div class="section-head"><div><div class="kicker">05 · Recognition</div><h2 class="title">Coding & Certifications</h2></div></div>
+<div class="stats-row">
+<div class="bigstat"><b>1350</b><span>LEETCODE RATING · TOP 81.41% · 200+ SOLVED</span></div>
+<div class="bigstat"><b>2★</b><span>HACKERRANK CODER IN C</span></div>
+<div class="bigstat"><b>🥉</b><span>CODECHEF BRONZE BADGE</span></div>
+<div class="bigstat"><b>3</b><span>LISTED CERTIFICATIONS · JAVA / CLOUD / AGILE</span></div>
+</div>
+<div class="grid2" style="margin-top:20px">
+<div class="card"><span class="tag">CERTIFICATIONS</span><h3>Professional Learning</h3><ul><li>Udemy Certified Java Programming · 2024</li><li>AWS Academy Certified Cloud Foundations · 2025</li><li>Infosys Certified Agile Methodology · 2025</li></ul></div>
+<div class="card"><span class="tag">LEADERSHIP</span><h3>Campus & Hackathons</h3><ul><li>Vice President, Sports Committee · 2025–2026</li><li>Student Mentor, Sri Eshwar College of Engineering</li><li>SIH final-round qualifier among 200 teams</li><li>Participated in SUSTAIN-OTHON by Indian Oil Corporation</li></ul></div>
+</div></div></section>
+
+<section id="contact"><div class="container">
+<div class="section-head"><div><div class="kicker">06 · Contact</div><h2 class="title">Let's Connect</h2></div></div>
+<div class="contact">
+<div class="card"><span class="tag">GET IN TOUCH</span><h3>Open to opportunities</h3><p>Interested in internships, projects and opportunities where software, data and AI come together.</p></div>
+<div class="card"><p><strong>Email</strong><br><a href="mailto:akshay.p2023cse@sece.ac.in">akshay.p2023cse@sece.ac.in</a></p><p><strong>Phone</strong><br>9843960702</p><p><strong>GitHub</strong><br>Profile link not provided in the resume.</p></div>
+</div></div></section>
+
+<footer><div class="container footer-inner"><span>© 2026 Akshay P.</span><span>Designed for a modern developer portfolio.</span></div></footer>
+</body>
+</html>
